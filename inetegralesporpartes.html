@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrales por Partes</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f0f2f5;
+    margin:0;
+    padding:10px;
+}
+
+.container{
+    background:white;
+    border-radius:10px;
+    padding:15px;
+    max-width:700px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#1a73e8;
+}
+
+label{
+    display:block;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+    border:none;
+    border-radius:5px;
+    background:#1a73e8;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1557b0;
+}
+
+.paso{
+    margin-top:10px;
+    padding:10px;
+    background:#f8f9fa;
+    border-left:4px solid #1a73e8;
+}
+
+.resultado{
+    margin-top:15px;
+    padding:12px;
+    background:#34a853;
+    color:white;
+    border-radius:5px;
+    font-weight:bold;
+}
+
+.formula{
+    text-align:center;
+    font-size:20px;
+    margin:15px 0;
+    color:#333;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Integrales por Partes</h1>
+
+<div class="formula">
+∫u·dv = u·v − ∫v·du
+</div>
+
+<label>u</label>
+<input id="u" value="x">
+
+<label>du</label>
+<input id="du" value="dx">
+
+<label>dv</label>
+<input id="dv" value="e^x dx">
+
+<label>v</label>
+<input id="v" value="e^x">
+
+<button onclick="resolver()">
+Resolver
+</button>
+
+<div id="proceso"></div>
+<div id="resultado"></div>
+
+</div>
+
+<script>
+
+function resolver(){
+
+let u = document.getElementById("u").value;
+let du = document.getElementById("du").value;
+let dv = document.getElementById("dv").value;
+let v = document.getElementById("v").value;
+
+let proceso = document.getElementById("proceso");
+let resultado = document.getElementById("resultado");
+
+proceso.innerHTML = "";
+
+proceso.innerHTML += `
+<div class="paso">
+<b>Paso 1:</b><br>
+Identificamos:
+<br><br>
+u = ${u}
+<br>
+du = ${du}
+<br>
+dv = ${dv}
+<br>
+v = ${v}
+</div>
+`;
+
+proceso.innerHTML += `
+<div class="paso">
+<b>Paso 2:</b><br>
+Aplicamos la fórmula:
+<br><br>
+∫u·dv = u·v − ∫v·du
+</div>
+`;
+
+proceso.innerHTML += `
+<div class="paso">
+<b>Paso 3:</b><br>
+Sustituyendo:
+<br><br>
+∫(${u})(${dv})
+=
+(${u})(${v})
+−
+∫(${v})(${du})
+</div>
+`;
+
+resultado.innerHTML = `
+<div class="resultado">
+Resultado:
+<br><br>
+(${u})(${v}) − ∫(${v})(${du})
+</div>
+`;
+
+}
+
+resolver();
+
+</script>
+
+</body>
+</html>
